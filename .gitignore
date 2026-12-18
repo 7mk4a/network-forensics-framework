@@ -1,0 +1,10 @@
+.env
+venv/
+.venv/
+__pycache__/
+*.pcap
+*.pcapng
+*.cap
+node_modules/
+*.m4a
+*.ogg
