@@ -1,31 +1,57 @@
-# Week 1: DeepSeek Tool-Calling Experiment
+# Week 1: Tool-Calling Experiment (Ollama `qwen2.5:3b` / DeepSeek-Compatible)
 
 Small prototype for the AI-Assisted Automated Network Forensics Framework (Week 1, Student B).
-The agent sends a forensics question and a fixed list of read-only tool schemas to the DeepSeek Chat Completions API, validates every tool call against JSON Schema before running it on lab-style fake Zeek-like events, loops up to `MAX_ROUNDS = 5`, and verifies that every cited `evt_XXXXXX` ID in the final answer was actually returned by a tool.
+The agent sends a forensics question and a fixed list of read-only tool schemas to an OpenAI-compatible Chat Completions API, validates every tool call against JSON Schema before running it on lab-style fake Zeek-like events, loops up to `MAX_ROUNDS = 5`, and verifies that every cited `evt_XXXXXX` ID in the final answer was actually returned by a tool.
+
+> **Note on the recorded transcripts (`runs/q1.jsonl`–`q4.jsonl`):**
+> The runs in `runs/` were executed locally using **Ollama (`qwen2.5:3b`)** via `LLM_BASE_URL=http://localhost:11434/v1` because the DeepSeek cloud API requires paid credits. The same code also works against DeepSeek when `LLM_BASE_URL` is left unset (defaults to `https://api.deepseek.com`).
 
 ## Setup
 
-### Windows (PowerShell)
+### 1. Python Environment
+
+#### Windows (PowerShell)
 ```powershell
 py -3.13 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
 
-### Linux / macOS
+#### Linux / macOS
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## Configure `.env`
+### 2. Local Ollama Setup (to reproduce the `runs/` transcripts)
 
-Copy `.env.example` to `.env` and fill in your DeepSeek API key:
+1. Install Ollama from <https://ollama.com>.
+2. Pull the model used in the recorded runs:
+   ```bash
+   ollama pull qwen2.5:3b
+   ```
+3. Start the local Ollama server (if not already running):
+   ```bash
+   ollama serve
+   ```
 
+### 3. Configure `.env`
+
+Copy `.env.example` from the repository root (or create `.env` in this folder) and set:
+
+**Option A — Local Ollama (used for `runs/q1.jsonl`–`q4.jsonl`):**
+```env
+DEEPSEEK_API_KEY=ollama
+DEEPSEEK_MODEL=qwen2.5:3b
+LLM_BASE_URL=http://localhost:11434/v1
+```
+
+**Option B — DeepSeek Cloud API (requires paid balance):**
 ```env
 DEEPSEEK_API_KEY=<your-deepseek-api-key>
 DEEPSEEK_MODEL=deepseek-flash
+LLM_BASE_URL=
 ```
 
 Never commit `.env` or paste your key into code, screenshots, or reports.
@@ -43,6 +69,7 @@ Never commit `.env` or paste your key into code, screenshots, or reports.
 
 ## Files
 
+- `hello.py` — Lists available models and runs the initial single-sentence PCAP test.
 - `fake_data.py` — Lab-style fake Zeek-like events (`EVENTS`), including DNS, connection, HTTP, executable file download, a prompt-injection URI (`evt_000190`), and port-scan connections (`evt_000191`–`evt_000198`).
 - `tools.py` — `SCHEMAS`, `TOOLS`, `search_events`, `get_event`, `ALLOWED` allowlist, and `run_tool()` validation.
 - `agent.py` — `ask(question, log)` tool-calling loop with `MAX_ROUNDS = 5` and `tool_choice="none"` fallback.
