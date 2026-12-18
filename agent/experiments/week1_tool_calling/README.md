@@ -42,15 +42,15 @@ Copy `.env.example` from the repository root (or create `.env` in this folder) a
 
 **Option A — Local Ollama (used for `runs/q1.jsonl`–`q4.jsonl`):**
 ```env
-DEEPSEEK_API_KEY=ollama
-DEEPSEEK_MODEL=qwen2.5:3b
+LLM_API_KEY=ollama
+LLM_MODEL=qwen2.5:3b
 LLM_BASE_URL=http://localhost:11434/v1
 ```
 
 **Option B — DeepSeek Cloud API (requires paid balance):**
 ```env
-DEEPSEEK_API_KEY=<your-deepseek-api-key>
-DEEPSEEK_MODEL=deepseek-flash
+LLM_API_KEY=<your-deepseek-api-key>
+LLM_MODEL=deepseek-flash
 LLM_BASE_URL=
 ```
 

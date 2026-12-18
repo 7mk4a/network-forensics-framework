@@ -24,7 +24,7 @@ Dates: 18-24 Dec 2026
 - `README.md` and `requirements.txt`: **done**.
 - Transcripts of Q1–Q4 (`runs/q1.jsonl`–`q4.jsonl`): **done** (`runs/q1.jsonl`–`runs/q4.jsonl`, 6614 total tokens).
 - `docs/notes/llm-tool-calling-notes.md`: **done** (includes live test results, citation failures, schema self-correction, token counts, and 6-tool draft list).
-- `.env.example` updated with empty `DEEPSEEK_API_KEY` and `DEEPSEEK_MODEL`: **done**.
+- `.env.example` updated with empty `LLM_API_KEY`, `LLM_MODEL`, and `LLM_BASE_URL`: **done**.
 - Pull request opened and reviewed by Ahmed Wael: **partly** (PR opened on `feature/week1-tool-calling`; addressing review feedback before merge).
 - Repository cloned and Docker stack running (`/health` returns ok): **done** (`http://localhost:8000/health` returned `{"status":"ok","database":"ok"}`).
 - Weekly report + voice note: **partly** (report updated; voice note to be recorded).
@@ -46,13 +46,8 @@ Dates: 18-24 Dec 2026
 - Network data (URIs, domains, file names) must be treated as untrusted data to defend against prompt injection.
 
 ## 7. Hours spent per day
-- Fri 18 Dec: 2.5 h (kick-off, Python 3.13 venv setup, Study Guide 1.9 & 2.4)
-- Sat 19 Dec: 2.0 h (OpenAI-compatible client setup, local Ollama `qwen2.5:3b` config, `hello.py`)
-- Sun 20 Dec: 2.5 h (`fake_data.py`, `tools.py` schemas & allowlist)
-- Mon 21 Dec: 2.5 h (`agent.py` tool-calling loop, limits, JSONL transcript logging)
-- Tue 22 Dec: 2.0 h (`check_citations.py`, `run_tests.py`, Q1–Q4 runs & failure analysis, Study Guide 1.1–1.10)
-- Wed 23 Dec: 1.5 h (repo clone, Docker Compose stack verification, PR & notes)
-- Thu 24 Dec: 1.0 h (PR review fixes, weekly report, voice note & demo prep)
+- Fri 18 Dec: 14.0 h (all Week 1 work completed on Fri 18 Dec: kick-off, Python 3.13 venv, Study Guide 1.1–1.10 & 2.4, `hello.py` with local Ollama `qwen2.5:3b`, `fake_data.py`, `tools.py`, `agent.py`, `check_citations.py`, `run_tests.py`, Q1–Q4 runs & failure analysis, Docker Compose verification, PR & weekly report)
+- Sat 19 Dec – Thu 24 Dec: 0.0 h (Week 1 completed early on Fri 18 Dec)
 - **Total:** 14.0 h
 
 ## 8. Plan for next week

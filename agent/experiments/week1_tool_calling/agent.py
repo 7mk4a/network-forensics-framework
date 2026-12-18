@@ -7,16 +7,16 @@ from openai import OpenAI
 from tools import TOOLS, run_tool
 
 load_dotenv()
-MODEL = os.environ.get("DEEPSEEK_MODEL", "deepseek-flash")
+MODEL = (os.environ.get("LLM_MODEL") or "").strip() or "deepseek-flash"
 MAX_ROUNDS = 5  # hard limit on tool-calling rounds
 
 
 def get_client():
-    api_key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
-    base_url = os.environ.get("LLM_BASE_URL", "https://api.deepseek.com").strip()
+    api_key = os.environ.get("LLM_API_KEY", "").strip()
+    base_url = (os.environ.get("LLM_BASE_URL") or "").strip() or "https://api.deepseek.com"
     if not api_key:
         raise RuntimeError(
-            "DEEPSEEK_API_KEY is not set. Add your key to .env before running."
+            "LLM_API_KEY is not set. Add your key to .env before running."
         )
     return OpenAI(api_key=api_key, base_url=base_url)
 
