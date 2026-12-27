@@ -30,11 +30,25 @@ The first run downloads images and takes a few minutes.
 ## Check that it works
 
 ```bash
-docker compose ps                       # db (healthy), redis and api are Up
+docker compose ps                       # db (healthy), redis, api and worker are Up
 curl http://localhost:8000/health       # {"status":"ok","database":"ok"}
 ```
 
 Open <http://localhost:8000/docs> for the interactive API documentation.
+
+Check the job queue (Celery through Redis):
+
+```bash
+docker compose exec worker python -c \
+  "from nff.orchestrator.celery_app import ping; print(ping.delay('hi').get(timeout=10))"
+# {'pong': 'hi'}
+```
+
+Run the backend checks that CI runs:
+
+```bash
+cd backend && pip install -e ".[dev]" && ruff check . && pytest -q
+```
 
 ## Everyday commands
 
@@ -43,26 +57,29 @@ Open <http://localhost:8000/docs> for the interactive API documentation.
 | `docker compose up --build -d` | Start everything (rebuild after code changes) |
 | `docker compose ps` | Show the state of each service |
 | `docker compose logs api` | Show the API logs (first place to look when something fails) |
+| `docker compose logs worker` | Show the Celery worker logs |
 | `docker compose down` | Stop everything (the database data is kept) |
 
 ## Folder map
 
 | Folder | What it holds | Owner |
 |---|---|---|
-| `api/` | FastAPI application (routes + investigation tools API) | Ahmed Wael |
-| `intake/` | Upload, hashing, chain of custody | Ahmed Wael |
-| `orchestrator/` | Job queue (Celery + Redis) and workers control | Ahmed Wael |
-| `workers/` | One folder per tool: zeek, suricata, tshark, files | Ahmed Ehab |
-| `normalization/` | Parsers into the common event schema | Ahmed Wael |
-| `correlation/` | Linking events, timeline | Ahmed Wael |
-| `scoring/` | Host priority score 0-100 | Ahmed Wael |
-| `rules/` | Detection rules + MITRE ATT&CK mapping | Ahmed Ehab |
-| `agent/` | AI agent and LLM providers | Ali Amin |
-| `reports/` | Report template and generator | Ahmed Ehab, Ali Amin, Ahmed Wael |
+| `backend/nff/api/` | FastAPI application (routes + investigation tools API) | Ahmed Wael |
+| `backend/nff/intake/` | Upload, hashing, chain of custody | Ahmed Wael |
+| `backend/nff/orchestrator/` | Job queue (Celery + Redis) and workers control | Ahmed Wael |
+| `backend/nff/normalization/` | Parsers into the common event schema | Ahmed Wael |
+| `backend/nff/correlation/` | Linking events, timeline | Ahmed Wael |
+| `backend/nff/scoring/` | Host priority score 0-100 | Ahmed Wael |
+| `backend/nff/rules/` | Detection rules + MITRE ATT&CK mapping | Ahmed Ehab |
+| `backend/nff/agent/` | AI agent and LLM providers | Ali Amin |
+| `backend/nff/reports/` | Report template and generator | Ahmed Ehab, Ali Amin, Ahmed Wael |
+| `backend/nff/db/` | Database models and migrations | Ahmed Wael |
+| `backend/tests/` | Backend tests (run by CI) | All |
+| `workers/` | One container per tool: zeek, suricata, tshark, files | Ahmed Ehab |
 | `frontend/` | React dashboard | Ahmed Wael |
-| `lab/` | Scenario manifests and ground truth (no PCAPs) | Ahmed Ehab |
-| `docs/` | Design notes, meeting notes, schema, weekly reports | All |
-| `tests/` | Tests | All |
+| `lab/` | Scenario manifests, samples and ground truth (no PCAPs) | Ahmed Ehab |
+| `experiments/` | Prototypes outside the backend package | Ali Amin |
+| `docs/` | Design notes, meeting notes, schema | All |
 
 ## How we work
 
@@ -73,4 +90,5 @@ requests, what must never be committed, and the weekly report routine.
 
 - Team schedule, weekly guides and project PDFs (proposal, team work plan, study guide):
   [team Google Drive folder](https://drive.google.com/drive/folders/1SGb_qq5qd5A9yphkuEbNLjeUMXrOSZfo)
-- Weekly reports: [docs/weekly-reports/](docs/weekly-reports/)
+- Weekly reports: on the team Drive, folder *Weekly reports* (week-01 reports kept in
+  [docs/weekly-reports/](docs/weekly-reports/))
