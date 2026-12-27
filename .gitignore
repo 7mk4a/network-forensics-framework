@@ -8,3 +8,7 @@ __pycache__/
 node_modules/
 *.m4a
 *.ogg
+*.egg-info/
+build/
+.pytest_cache/
+.ruff_cache/
