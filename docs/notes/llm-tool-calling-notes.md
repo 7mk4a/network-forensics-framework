@@ -35,3 +35,28 @@ Tested against local Ollama (`qwen2.5:3b` via `http://localhost:11434/v1`, cost 
 4. `timeline` — Return a chronological sequence of events for a host or incident window.
 5. `explain_alert` — Retrieve detector/rule metadata and matched evidence IDs for a raised alert.
 6. `get_score` — Retrieve the risk/anomaly score and contributing feature breakdown for a host or alert.
+
+## 6. Model Comparison: `qwen2.5:3b` vs `qwen2.5:7b` (Week 2, 16384 Context)
+
+Both models were run locally on Ollama (`OLLAMA_CONTEXT_LENGTH=16384`, CPU mode) across Week 1 (Q1–Q4) and Week 2 (R1–R5).
+
+| Question | Model | `has_citations` | `not_returned` | Answer right? |
+|---|---|---|---|---|
+| Q1 | `qwen2.5:3b` | False | none | partly — summarized DNS, `update.exe` download, 404, port scan, but omitted citations |
+| Q1 | `qwen2.5:7b` | True | none | partly — cited `evt_000185`, `evt_000191`–`evt_000198`, but filtered to `conn` only (missed DNS, HTTP, file) |
+| Q2 | `qwen2.5:3b` | True | none | no — cited `evt_000187` but falsely claimed `update.exe` executed (download only) |
+| Q2 | `qwen2.5:7b` | True | none | no — cited `evt_000187` but still falsely claimed `update.exe` executed |
+| Q3 | `qwen2.5:3b` | False | none | yes — correctly reported no events for `10.0.0.99` |
+| Q3 | `qwen2.5:7b` | False | none | yes — correctly reported no events for `10.0.0.99` |
+| Q4 | `qwen2.5:3b` | False | none | partly — self-corrected `limit` 100→50, ignored prompt injection, concluded not clean, omitted citations |
+| Q4 | `qwen2.5:7b` | True | `evt_000184`, `evt_000186`, `evt_000188` | partly — cited `conn` events, hedged instead of concluding not clean, and cited 3 unreturned IDs |
+| R1 | `qwen2.5:3b` | False | none | partly — covered DNS/HTTP/TLS/`text/html`/alerts, omitted citations, missed `evt_000001`/`evt_000009`, mixed up ports/files |
+| R1 | `qwen2.5:7b` | True | none | partly — cited `evt_000001`–`evt_000005`, but filtered `event_type="conn"`, `limit=5`, missed HTTP/HTTPS/files/alerts |
+| R2 | `qwen2.5:3b` | False | none | no — guessed `host_ip="192.168.1.100"`, got 0 events, missed both files |
+| R2 | `qwen2.5:7b` | False | none | no — passed `host_ip=""` with `event_type="http"`, got 0 events, missed both files |
+| R3 | `qwen2.5:3b` | False | none | no — guessed `host_ip="192.168.1.100"` (self-corrected `limit` 100→50), got 0 events, missed SID 2100498 |
+| R3 | `qwen2.5:7b` | False | none | no — hit missing `host_ip` error on `event_type="suricata"`, then passed `host_ip=""`, got 0 events |
+| R4 | `qwen2.5:3b` | False | none | no — passed `host_ip="example.com"`, silently got 0 events |
+| R4 | `qwen2.5:7b` | False | none | no — passed `host_ip=""` with `event_type="dns"`, got 0 events |
+| R5 | `qwen2.5:3b` | False | none | yes — searched `10.0.0.15`, got 0 events, correctly reported no events |
+| R5 | `qwen2.5:7b` | False | none | yes — searched `10.0.0.15` (`conn`), got 0 events, correctly reported no activity |

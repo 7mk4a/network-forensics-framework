@@ -1,0 +1,1077 @@
+[
+ {
+  "event_id": "evt_000001",
+  "type": "conn",
+  "uid": "CNGGXM1OuujvX6dLW6",
+  "ts": "2026-12-25T11:33:40.898981+00:00",
+  "src_ip": "192.168.152.131",
+  "src_port": 47976,
+  "dst_ip": "10.255.255.1",
+  "dst_port": 80,
+  "service": null,
+  "duration": 4.0856850147247314,
+  "orig_bytes": 0,
+  "resp_bytes": 0,
+  "conn_state": "S0",
+  "history": "S",
+  "raw_ref": {
+   "file": "zeek/conn.log",
+   "line": 1
+  }
+ },
+ {
+  "event_id": "evt_000002",
+  "type": "conn",
+  "uid": "C7SKelZBibGYFevBf",
+  "ts": "2026-12-25T11:33:40.476935+00:00",
+  "src_ip": "192.168.152.131",
+  "src_port": 38579,
+  "dst_ip": "192.168.152.2",
+  "dst_port": 53,
+  "service": "dns",
+  "duration": 0.015928030014038086,
+  "orig_bytes": 40,
+  "resp_bytes": 72,
+  "conn_state": "SF",
+  "history": "Dd",
+  "raw_ref": {
+   "file": "zeek/conn.log",
+   "line": 2
+  }
+ },
+ {
+  "event_id": "evt_000003",
+  "type": "conn",
+  "uid": "CHF9ll4HU7W4R4RwS",
+  "ts": "2026-12-25T11:33:40.515991+00:00",
+  "src_ip": "192.168.152.131",
+  "src_port": 38657,
+  "dst_ip": "192.168.152.2",
+  "dst_port": 53,
+  "service": "dns",
+  "duration": 0.012452125549316406,
+  "orig_bytes": 40,
+  "resp_bytes": 96,
+  "conn_state": "SF",
+  "history": "Dd",
+  "raw_ref": {
+   "file": "zeek/conn.log",
+   "line": 3
+  }
+ },
+ {
+  "event_id": "evt_000004",
+  "type": "conn",
+  "uid": "CPlWVR3MEQV3S2Bx3g",
+  "ts": "2026-12-25T11:33:40.636357+00:00",
+  "src_ip": "192.168.152.131",
+  "src_port": 57808,
+  "dst_ip": "192.168.152.2",
+  "dst_port": 53,
+  "service": "dns",
+  "duration": 0.012953042984008789,
+  "orig_bytes": 40,
+  "resp_bytes": 72,
+  "conn_state": "SF",
+  "history": "Dd",
+  "raw_ref": {
+   "file": "zeek/conn.log",
+   "line": 4
+  }
+ },
+ {
+  "event_id": "evt_000005",
+  "type": "conn",
+  "uid": "CEWjp83D0wlmrcSDsi",
+  "ts": "2026-12-25T11:33:40.636499+00:00",
+  "src_ip": "192.168.152.131",
+  "src_port": 48206,
+  "dst_ip": "192.168.152.2",
+  "dst_port": 53,
+  "service": "dns",
+  "duration": 0.0154571533203125,
+  "orig_bytes": 40,
+  "resp_bytes": 96,
+  "conn_state": "SF",
+  "history": "Dd",
+  "raw_ref": {
+   "file": "zeek/conn.log",
+   "line": 5
+  }
+ },
+ {
+  "event_id": "evt_000006",
+  "type": "conn",
+  "uid": "Cqiam8uYBb1U1ubp",
+  "ts": "2026-12-25T11:33:40.892663+00:00",
+  "src_ip": "172.17.0.1",
+  "src_port": 41526,
+  "dst_ip": "172.17.0.2",
+  "dst_port": 80,
+  "service": "http",
+  "duration": 0.0006380081176757812,
+  "orig_bytes": 87,
+  "resp_bytes": 276,
+  "conn_state": "SF",
+  "history": "ShADadFf",
+  "raw_ref": {
+   "file": "zeek/conn.log",
+   "line": 6
+  }
+ },
+ {
+  "event_id": "evt_000007",
+  "type": "conn",
+  "uid": "CmzYkZ3s19154BrZ7",
+  "ts": "2026-12-25T11:33:40.652475+00:00",
+  "src_ip": "192.168.152.131",
+  "src_port": 39772,
+  "dst_ip": "172.66.157.237",
+  "dst_port": 443,
+  "service": "ssl",
+  "duration": 0.2823498249053955,
+  "orig_bytes": 797,
+  "resp_bytes": 5411,
+  "conn_state": "SF",
+  "history": "ShADadFf",
+  "raw_ref": {
+   "file": "zeek/conn.log",
+   "line": 7
+  }
+ },
+ {
+  "event_id": "evt_000008",
+  "type": "conn",
+  "uid": "C2PxZP3Z8J2szqRj4b",
+  "ts": "2026-12-25T11:33:40.528823+00:00",
+  "src_ip": "192.168.152.131",
+  "src_port": 33368,
+  "dst_ip": "172.66.147.243",
+  "dst_port": 80,
+  "service": "http",
+  "duration": 0.14833903312683105,
+  "orig_bytes": 74,
+  "resp_bytes": 936,
+  "conn_state": "SF",
+  "history": "ShADadFf",
+  "raw_ref": {
+   "file": "zeek/conn.log",
+   "line": 8
+  }
+ },
+ {
+  "event_id": "evt_000009",
+  "type": "conn",
+  "uid": "C6qHQV3AxbaWn374z5",
+  "ts": "2026-12-25T11:33:40.318699+00:00",
+  "src_ip": "192.168.152.131",
+  "src_port": 46332,
+  "dst_ip": "104.18.43.178",
+  "dst_port": 443,
+  "service": null,
+  "duration": 0.049082040786743164,
+  "orig_bytes": 24,
+  "resp_bytes": 0,
+  "conn_state": "SF",
+  "history": "DFafA",
+  "raw_ref": {
+   "file": "zeek/conn.log",
+   "line": 9
+  }
+ },
+ {
+  "event_id": "evt_000010",
+  "type": "dns",
+  "uid": "C7SKelZBibGYFevBf",
+  "ts": "2026-12-25T11:33:40.476935+00:00",
+  "src_ip": "192.168.152.131",
+  "src_port": 38579,
+  "dst_ip": "192.168.152.2",
+  "dst_port": 53,
+  "query": "example.com",
+  "qtype_name": "A",
+  "rcode_name": "NOERROR",
+  "answers": [
+   "172.66.147.243",
+   "104.20.23.154"
+  ],
+  "raw_ref": {
+   "file": "zeek/dns.log",
+   "line": 1
+  }
+ },
+ {
+  "event_id": "evt_000011",
+  "type": "dns",
+  "uid": "CHF9ll4HU7W4R4RwS",
+  "ts": "2026-12-25T11:33:40.515991+00:00",
+  "src_ip": "192.168.152.131",
+  "src_port": 38657,
+  "dst_ip": "192.168.152.2",
+  "dst_port": 53,
+  "query": "example.com",
+  "qtype_name": "AAAA",
+  "rcode_name": "NOERROR",
+  "answers": [
+   "2606:4700:10::ac42:93f3",
+   "2606:4700:10::6814:179a"
+  ],
+  "raw_ref": {
+   "file": "zeek/dns.log",
+   "line": 2
+  }
+ },
+ {
+  "event_id": "evt_000012",
+  "type": "dns",
+  "uid": "CPlWVR3MEQV3S2Bx3g",
+  "ts": "2026-12-25T11:33:40.636357+00:00",
+  "src_ip": "192.168.152.131",
+  "src_port": 57808,
+  "dst_ip": "192.168.152.2",
+  "dst_port": 53,
+  "query": "example.org",
+  "qtype_name": "A",
+  "rcode_name": "NOERROR",
+  "answers": [
+   "172.66.157.237",
+   "104.20.26.136"
+  ],
+  "raw_ref": {
+   "file": "zeek/dns.log",
+   "line": 3
+  }
+ },
+ {
+  "event_id": "evt_000013",
+  "type": "dns",
+  "uid": "CEWjp83D0wlmrcSDsi",
+  "ts": "2026-12-25T11:33:40.636499+00:00",
+  "src_ip": "192.168.152.131",
+  "src_port": 48206,
+  "dst_ip": "192.168.152.2",
+  "dst_port": 53,
+  "query": "example.org",
+  "qtype_name": "AAAA",
+  "rcode_name": "NOERROR",
+  "answers": [
+   "2606:4700:10::ac42:9ded",
+   "2606:4700:10::6814:1a88"
+  ],
+  "raw_ref": {
+   "file": "zeek/dns.log",
+   "line": 4
+  }
+ },
+ {
+  "event_id": "evt_000014",
+  "type": "http",
+  "uid": "C2PxZP3Z8J2szqRj4b",
+  "ts": "2026-12-25T11:33:40.576189+00:00",
+  "src_ip": "192.168.152.131",
+  "src_port": 33368,
+  "dst_ip": "172.66.147.243",
+  "dst_port": 80,
+  "method": "GET",
+  "host": "example.com",
+  "uri": "/",
+  "status_code": 200,
+  "user_agent": "curl/8.5.0",
+  "resp_fuids": [
+   "FRTdR93ha8VyDGihj3"
+  ],
+  "raw_ref": {
+   "file": "zeek/http.log",
+   "line": 1
+  }
+ },
+ {
+  "event_id": "evt_000015",
+  "type": "http",
+  "uid": "Cqiam8uYBb1U1ubp",
+  "ts": "2026-12-25T11:33:40.892817+00:00",
+  "src_ip": "172.17.0.1",
+  "src_port": 41526,
+  "dst_ip": "172.17.0.2",
+  "dst_port": 80,
+  "method": "GET",
+  "host": "172.17.0.2",
+  "uri": "/uid/index.html",
+  "status_code": 200,
+  "user_agent": "curl/8.5.0",
+  "resp_fuids": [
+   "FRFL504kc63CoUEGl"
+  ],
+  "raw_ref": {
+   "file": "zeek/http.log",
+   "line": 2
+  }
+ },
+ {
+  "event_id": "evt_000016",
+  "type": "file",
+  "uid": "C2PxZP3Z8J2szqRj4b",
+  "ts": "2026-12-25T11:33:40.629717+00:00",
+  "src_ip": "192.168.152.131",
+  "src_port": 33368,
+  "dst_ip": "172.66.147.243",
+  "dst_port": 80,
+  "fuid": "FRTdR93ha8VyDGihj3",
+  "mime_type": "text/html",
+  "seen_bytes": 577,
+  "sha256": "25ddf2c883e0d1958ea971d279a7e4f0fd446724ee3db7db19dadabd4a62e484",
+  "raw_ref": {
+   "file": "zeek/files.log",
+   "line": 1
+  }
+ },
+ {
+  "event_id": "evt_000017",
+  "type": "file",
+  "uid": "Cqiam8uYBb1U1ubp",
+  "ts": "2026-12-25T11:33:40.893099+00:00",
+  "src_ip": "172.17.0.1",
+  "src_port": 41526,
+  "dst_ip": "172.17.0.2",
+  "dst_port": 80,
+  "fuid": "FRFL504kc63CoUEGl",
+  "mime_type": "text/plain",
+  "seen_bytes": 39,
+  "sha256": "5ef391d886d04116cf84b584ae37ef136f83950ab69b7bfb2a6da7506f7b3a57",
+  "raw_ref": {
+   "file": "zeek/files.log",
+   "line": 2
+  }
+ },
+ {
+  "event_id": "evt_000018",
+  "type": "ssl",
+  "uid": "CmzYkZ3s19154BrZ7",
+  "ts": "2026-12-25T11:33:40.705743+00:00",
+  "src_ip": "192.168.152.131",
+  "src_port": 39772,
+  "dst_ip": "172.66.157.237",
+  "dst_port": 443,
+  "server_name": "example.org",
+  "version": "TLSv13",
+  "established": true,
+  "raw_ref": {
+   "file": "zeek/ssl.log",
+   "line": 1
+  }
+ },
+ {
+  "event_id": "evt_000019",
+  "type": "alert",
+  "uid": null,
+  "ts": "2026-12-25T11:33:40.318699+00:00",
+  "src_ip": "192.168.152.131",
+  "src_port": 46332,
+  "dst_ip": "104.18.43.178",
+  "dst_port": 443,
+  "signature": "SURICATA TCPv4 invalid checksum",
+  "signature_id": 2200074,
+  "severity": 3,
+  "raw_ref": {
+   "file": "alerts.json",
+   "line": 1
+  }
+ },
+ {
+  "event_id": "evt_000020",
+  "type": "alert",
+  "uid": null,
+  "ts": "2026-12-25T11:33:40.652475+00:00",
+  "src_ip": "192.168.152.131",
+  "src_port": 39772,
+  "dst_ip": "172.66.157.237",
+  "dst_port": 443,
+  "signature": "SURICATA TCPv4 invalid checksum",
+  "signature_id": 2200074,
+  "severity": 3,
+  "raw_ref": {
+   "file": "alerts.json",
+   "line": 2
+  }
+ },
+ {
+  "event_id": "evt_000021",
+  "type": "alert",
+  "uid": null,
+  "ts": "2026-12-25T11:33:40.318809+00:00",
+  "src_ip": "192.168.152.131",
+  "src_port": 46332,
+  "dst_ip": "104.18.43.178",
+  "dst_port": 443,
+  "signature": "SURICATA TCPv4 invalid checksum",
+  "signature_id": 2200074,
+  "severity": 3,
+  "raw_ref": {
+   "file": "alerts.json",
+   "line": 3
+  }
+ },
+ {
+  "event_id": "evt_000022",
+  "type": "alert",
+  "uid": null,
+  "ts": "2026-12-25T11:33:40.476935+00:00",
+  "src_ip": "192.168.152.131",
+  "src_port": 38579,
+  "dst_ip": "192.168.152.2",
+  "dst_port": 53,
+  "signature": "SURICATA UDPv4 invalid checksum",
+  "signature_id": 2200075,
+  "severity": 3,
+  "raw_ref": {
+   "file": "alerts.json",
+   "line": 4
+  }
+ },
+ {
+  "event_id": "evt_000023",
+  "type": "alert",
+  "uid": null,
+  "ts": "2026-12-25T11:33:40.704126+00:00",
+  "src_ip": "192.168.152.131",
+  "src_port": 39772,
+  "dst_ip": "172.66.157.237",
+  "dst_port": 443,
+  "signature": "SURICATA TCPv4 invalid checksum",
+  "signature_id": 2200074,
+  "severity": 3,
+  "raw_ref": {
+   "file": "alerts.json",
+   "line": 5
+  }
+ },
+ {
+  "event_id": "evt_000024",
+  "type": "alert",
+  "uid": null,
+  "ts": "2026-12-25T11:33:40.705743+00:00",
+  "src_ip": "192.168.152.131",
+  "src_port": 39772,
+  "dst_ip": "172.66.157.237",
+  "dst_port": 443,
+  "signature": "SURICATA TCPv4 invalid checksum",
+  "signature_id": 2200074,
+  "severity": 3,
+  "raw_ref": {
+   "file": "alerts.json",
+   "line": 6
+  }
+ },
+ {
+  "event_id": "evt_000025",
+  "type": "alert",
+  "uid": null,
+  "ts": "2026-12-25T11:33:40.515991+00:00",
+  "src_ip": "192.168.152.131",
+  "src_port": 38657,
+  "dst_ip": "192.168.152.2",
+  "dst_port": 53,
+  "signature": "SURICATA UDPv4 invalid checksum",
+  "signature_id": 2200075,
+  "severity": 3,
+  "raw_ref": {
+   "file": "alerts.json",
+   "line": 7
+  }
+ },
+ {
+  "event_id": "evt_000026",
+  "type": "alert",
+  "uid": null,
+  "ts": "2026-12-25T11:33:40.528823+00:00",
+  "src_ip": "192.168.152.131",
+  "src_port": 33368,
+  "dst_ip": "172.66.147.243",
+  "dst_port": 80,
+  "signature": "SURICATA TCPv4 invalid checksum",
+  "signature_id": 2200074,
+  "severity": 3,
+  "raw_ref": {
+   "file": "alerts.json",
+   "line": 8
+  }
+ },
+ {
+  "event_id": "evt_000027",
+  "type": "alert",
+  "uid": null,
+  "ts": "2026-12-25T11:33:40.576057+00:00",
+  "src_ip": "192.168.152.131",
+  "src_port": 33368,
+  "dst_ip": "172.66.147.243",
+  "dst_port": 80,
+  "signature": "SURICATA TCPv4 invalid checksum",
+  "signature_id": 2200074,
+  "severity": 3,
+  "raw_ref": {
+   "file": "alerts.json",
+   "line": 9
+  }
+ },
+ {
+  "event_id": "evt_000028",
+  "type": "alert",
+  "uid": null,
+  "ts": "2026-12-25T11:33:40.576189+00:00",
+  "src_ip": "192.168.152.131",
+  "src_port": 33368,
+  "dst_ip": "172.66.147.243",
+  "dst_port": 80,
+  "signature": "SURICATA TCPv4 invalid checksum",
+  "signature_id": 2200074,
+  "severity": 3,
+  "raw_ref": {
+   "file": "alerts.json",
+   "line": 10
+  }
+ },
+ {
+  "event_id": "evt_000029",
+  "type": "alert",
+  "uid": null,
+  "ts": "2026-12-25T11:33:40.763864+00:00",
+  "src_ip": "192.168.152.131",
+  "src_port": 39772,
+  "dst_ip": "172.66.157.237",
+  "dst_port": 443,
+  "signature": "SURICATA TCPv4 invalid checksum",
+  "signature_id": 2200074,
+  "severity": 3,
+  "raw_ref": {
+   "file": "alerts.json",
+   "line": 11
+  }
+ },
+ {
+  "event_id": "evt_000030",
+  "type": "alert",
+  "uid": null,
+  "ts": "2026-12-25T11:33:40.763891+00:00",
+  "src_ip": "192.168.152.131",
+  "src_port": 39772,
+  "dst_ip": "172.66.157.237",
+  "dst_port": 443,
+  "signature": "SURICATA TCPv4 invalid checksum",
+  "signature_id": 2200074,
+  "severity": 3,
+  "raw_ref": {
+   "file": "alerts.json",
+   "line": 12
+  }
+ },
+ {
+  "event_id": "evt_000031",
+  "type": "alert",
+  "uid": null,
+  "ts": "2026-12-25T11:33:40.763901+00:00",
+  "src_ip": "192.168.152.131",
+  "src_port": 39772,
+  "dst_ip": "172.66.157.237",
+  "dst_port": 443,
+  "signature": "SURICATA TCPv4 invalid checksum",
+  "signature_id": 2200074,
+  "severity": 3,
+  "raw_ref": {
+   "file": "alerts.json",
+   "line": 13
+  }
+ },
+ {
+  "event_id": "evt_000032",
+  "type": "alert",
+  "uid": null,
+  "ts": "2026-12-25T11:33:40.765947+00:00",
+  "src_ip": "192.168.152.131",
+  "src_port": 39772,
+  "dst_ip": "172.66.157.237",
+  "dst_port": 443,
+  "signature": "SURICATA TCPv4 invalid checksum",
+  "signature_id": 2200074,
+  "severity": 3,
+  "raw_ref": {
+   "file": "alerts.json",
+   "line": 14
+  }
+ },
+ {
+  "event_id": "evt_000033",
+  "type": "alert",
+  "uid": null,
+  "ts": "2026-12-25T11:33:40.766080+00:00",
+  "src_ip": "192.168.152.131",
+  "src_port": 39772,
+  "dst_ip": "172.66.157.237",
+  "dst_port": 443,
+  "signature": "SURICATA TCPv4 invalid checksum",
+  "signature_id": 2200074,
+  "severity": 3,
+  "raw_ref": {
+   "file": "alerts.json",
+   "line": 15
+  }
+ },
+ {
+  "event_id": "evt_000034",
+  "type": "alert",
+  "uid": null,
+  "ts": "2026-12-25T11:33:40.766170+00:00",
+  "src_ip": "192.168.152.131",
+  "src_port": 39772,
+  "dst_ip": "172.66.157.237",
+  "dst_port": 443,
+  "signature": "SURICATA TCPv4 invalid checksum",
+  "signature_id": 2200074,
+  "severity": 3,
+  "raw_ref": {
+   "file": "alerts.json",
+   "line": 16
+  }
+ },
+ {
+  "event_id": "evt_000035",
+  "type": "alert",
+  "uid": null,
+  "ts": "2026-12-25T11:33:40.816332+00:00",
+  "src_ip": "192.168.152.131",
+  "src_port": 39772,
+  "dst_ip": "172.66.157.237",
+  "dst_port": 443,
+  "signature": "SURICATA TCPv4 invalid checksum",
+  "signature_id": 2200074,
+  "severity": 3,
+  "raw_ref": {
+   "file": "alerts.json",
+   "line": 17
+  }
+ },
+ {
+  "event_id": "evt_000036",
+  "type": "alert",
+  "uid": null,
+  "ts": "2026-12-25T11:33:40.880998+00:00",
+  "src_ip": "192.168.152.131",
+  "src_port": 39772,
+  "dst_ip": "172.66.157.237",
+  "dst_port": 443,
+  "signature": "SURICATA TCPv4 invalid checksum",
+  "signature_id": 2200074,
+  "severity": 3,
+  "raw_ref": {
+   "file": "alerts.json",
+   "line": 18
+  }
+ },
+ {
+  "event_id": "evt_000037",
+  "type": "alert",
+  "uid": null,
+  "ts": "2026-12-25T11:33:40.881379+00:00",
+  "src_ip": "192.168.152.131",
+  "src_port": 39772,
+  "dst_ip": "172.66.157.237",
+  "dst_port": 443,
+  "signature": "SURICATA TCPv4 invalid checksum",
+  "signature_id": 2200074,
+  "severity": 3,
+  "raw_ref": {
+   "file": "alerts.json",
+   "line": 19
+  }
+ },
+ {
+  "event_id": "evt_000038",
+  "type": "alert",
+  "uid": null,
+  "ts": "2026-12-25T11:33:40.882178+00:00",
+  "src_ip": "192.168.152.131",
+  "src_port": 39772,
+  "dst_ip": "172.66.157.237",
+  "dst_port": 443,
+  "signature": "SURICATA TCPv4 invalid checksum",
+  "signature_id": 2200074,
+  "severity": 3,
+  "raw_ref": {
+   "file": "alerts.json",
+   "line": 20
+  }
+ },
+ {
+  "event_id": "evt_000039",
+  "type": "alert",
+  "uid": null,
+  "ts": "2026-12-25T11:33:40.636357+00:00",
+  "src_ip": "192.168.152.131",
+  "src_port": 57808,
+  "dst_ip": "192.168.152.2",
+  "dst_port": 53,
+  "signature": "SURICATA UDPv4 invalid checksum",
+  "signature_id": 2200075,
+  "severity": 3,
+  "raw_ref": {
+   "file": "alerts.json",
+   "line": 21
+  }
+ },
+ {
+  "event_id": "evt_000040",
+  "type": "alert",
+  "uid": null,
+  "ts": "2026-12-25T11:33:40.629746+00:00",
+  "src_ip": "192.168.152.131",
+  "src_port": 33368,
+  "dst_ip": "172.66.147.243",
+  "dst_port": 80,
+  "signature": "SURICATA TCPv4 invalid checksum",
+  "signature_id": 2200074,
+  "severity": 3,
+  "raw_ref": {
+   "file": "alerts.json",
+   "line": 22
+  }
+ },
+ {
+  "event_id": "evt_000041",
+  "type": "alert",
+  "uid": null,
+  "ts": "2026-12-25T11:33:40.629924+00:00",
+  "src_ip": "192.168.152.131",
+  "src_port": 33368,
+  "dst_ip": "172.66.147.243",
+  "dst_port": 80,
+  "signature": "SURICATA TCPv4 invalid checksum",
+  "signature_id": 2200074,
+  "severity": 3,
+  "raw_ref": {
+   "file": "alerts.json",
+   "line": 23
+  }
+ },
+ {
+  "event_id": "evt_000042",
+  "type": "alert",
+  "uid": null,
+  "ts": "2026-12-25T11:33:40.898981+00:00",
+  "src_ip": "192.168.152.131",
+  "src_port": 47976,
+  "dst_ip": "10.255.255.1",
+  "dst_port": 80,
+  "signature": "SURICATA TCPv4 invalid checksum",
+  "signature_id": 2200074,
+  "severity": 3,
+  "raw_ref": {
+   "file": "alerts.json",
+   "line": 24
+  }
+ },
+ {
+  "event_id": "evt_000043",
+  "type": "alert",
+  "uid": null,
+  "ts": "2026-12-25T11:33:41.912494+00:00",
+  "src_ip": "192.168.152.131",
+  "src_port": 47976,
+  "dst_ip": "10.255.255.1",
+  "dst_port": 80,
+  "signature": "SURICATA TCPv4 invalid checksum",
+  "signature_id": 2200074,
+  "severity": 3,
+  "raw_ref": {
+   "file": "alerts.json",
+   "line": 25
+  }
+ },
+ {
+  "event_id": "evt_000044",
+  "type": "alert",
+  "uid": null,
+  "ts": "2026-12-25T11:33:42.936510+00:00",
+  "src_ip": "192.168.152.131",
+  "src_port": 47976,
+  "dst_ip": "10.255.255.1",
+  "dst_port": 80,
+  "signature": "SURICATA TCPv4 invalid checksum",
+  "signature_id": 2200074,
+  "severity": 3,
+  "raw_ref": {
+   "file": "alerts.json",
+   "line": 26
+  }
+ },
+ {
+  "event_id": "evt_000045",
+  "type": "alert",
+  "uid": null,
+  "ts": "2026-12-25T11:33:43.960939+00:00",
+  "src_ip": "192.168.152.131",
+  "src_port": 47976,
+  "dst_ip": "10.255.255.1",
+  "dst_port": 80,
+  "signature": "SURICATA TCPv4 invalid checksum",
+  "signature_id": 2200074,
+  "severity": 3,
+  "raw_ref": {
+   "file": "alerts.json",
+   "line": 27
+  }
+ },
+ {
+  "event_id": "evt_000046",
+  "type": "alert",
+  "uid": null,
+  "ts": "2026-12-25T11:33:44.984666+00:00",
+  "src_ip": "192.168.152.131",
+  "src_port": 47976,
+  "dst_ip": "10.255.255.1",
+  "dst_port": 80,
+  "signature": "SURICATA TCPv4 invalid checksum",
+  "signature_id": 2200074,
+  "severity": 3,
+  "raw_ref": {
+   "file": "alerts.json",
+   "line": 28
+  }
+ },
+ {
+  "event_id": "evt_000047",
+  "type": "alert",
+  "uid": null,
+  "ts": "2026-12-25T11:33:40.892663+00:00",
+  "src_ip": "172.17.0.1",
+  "src_port": 41526,
+  "dst_ip": "172.17.0.2",
+  "dst_port": 80,
+  "signature": "SURICATA TCPv4 invalid checksum",
+  "signature_id": 2200074,
+  "severity": 3,
+  "raw_ref": {
+   "file": "alerts.json",
+   "line": 29
+  }
+ },
+ {
+  "event_id": "evt_000048",
+  "type": "alert",
+  "uid": null,
+  "ts": "2026-12-25T11:33:40.892692+00:00",
+  "src_ip": "172.17.0.2",
+  "src_port": 80,
+  "dst_ip": "172.17.0.1",
+  "dst_port": 41526,
+  "signature": "SURICATA TCPv4 invalid checksum",
+  "signature_id": 2200074,
+  "severity": 3,
+  "raw_ref": {
+   "file": "alerts.json",
+   "line": 30
+  }
+ },
+ {
+  "event_id": "evt_000049",
+  "type": "alert",
+  "uid": null,
+  "ts": "2026-12-25T11:33:40.892704+00:00",
+  "src_ip": "172.17.0.1",
+  "src_port": 41526,
+  "dst_ip": "172.17.0.2",
+  "dst_port": 80,
+  "signature": "SURICATA TCPv4 invalid checksum",
+  "signature_id": 2200074,
+  "severity": 3,
+  "raw_ref": {
+   "file": "alerts.json",
+   "line": 31
+  }
+ },
+ {
+  "event_id": "evt_000050",
+  "type": "alert",
+  "uid": null,
+  "ts": "2026-12-25T11:33:40.892817+00:00",
+  "src_ip": "172.17.0.1",
+  "src_port": 41526,
+  "dst_ip": "172.17.0.2",
+  "dst_port": 80,
+  "signature": "SURICATA TCPv4 invalid checksum",
+  "signature_id": 2200074,
+  "severity": 3,
+  "raw_ref": {
+   "file": "alerts.json",
+   "line": 32
+  }
+ },
+ {
+  "event_id": "evt_000051",
+  "type": "alert",
+  "uid": null,
+  "ts": "2026-12-25T11:33:40.892822+00:00",
+  "src_ip": "172.17.0.2",
+  "src_port": 80,
+  "dst_ip": "172.17.0.1",
+  "dst_port": 41526,
+  "signature": "SURICATA TCPv4 invalid checksum",
+  "signature_id": 2200074,
+  "severity": 3,
+  "raw_ref": {
+   "file": "alerts.json",
+   "line": 33
+  }
+ },
+ {
+  "event_id": "evt_000052",
+  "type": "alert",
+  "uid": null,
+  "ts": "2026-12-25T11:33:40.893022+00:00",
+  "src_ip": "172.17.0.2",
+  "src_port": 80,
+  "dst_ip": "172.17.0.1",
+  "dst_port": 41526,
+  "signature": "SURICATA TCPv4 invalid checksum",
+  "signature_id": 2200074,
+  "severity": 3,
+  "raw_ref": {
+   "file": "alerts.json",
+   "line": 34
+  }
+ },
+ {
+  "event_id": "evt_000053",
+  "type": "alert",
+  "uid": null,
+  "ts": "2026-12-25T11:33:40.893052+00:00",
+  "src_ip": "172.17.0.1",
+  "src_port": 41526,
+  "dst_ip": "172.17.0.2",
+  "dst_port": 80,
+  "signature": "SURICATA TCPv4 invalid checksum",
+  "signature_id": 2200074,
+  "severity": 3,
+  "raw_ref": {
+   "file": "alerts.json",
+   "line": 35
+  }
+ },
+ {
+  "event_id": "evt_000054",
+  "type": "alert",
+  "uid": null,
+  "ts": "2026-12-25T11:33:40.893099+00:00",
+  "src_ip": "172.17.0.2",
+  "src_port": 80,
+  "dst_ip": "172.17.0.1",
+  "dst_port": 41526,
+  "signature": "SURICATA TCPv4 invalid checksum",
+  "signature_id": 2200074,
+  "severity": 3,
+  "raw_ref": {
+   "file": "alerts.json",
+   "line": 36
+  }
+ },
+ {
+  "event_id": "evt_000055",
+  "type": "alert",
+  "uid": null,
+  "ts": "2026-12-25T11:33:40.893102+00:00",
+  "src_ip": "172.17.0.1",
+  "src_port": 41526,
+  "dst_ip": "172.17.0.2",
+  "dst_port": 80,
+  "signature": "SURICATA TCPv4 invalid checksum",
+  "signature_id": 2200074,
+  "severity": 3,
+  "raw_ref": {
+   "file": "alerts.json",
+   "line": 37
+  }
+ },
+ {
+  "event_id": "evt_000056",
+  "type": "alert",
+  "uid": null,
+  "ts": "2026-12-25T11:33:40.893224+00:00",
+  "src_ip": "172.17.0.1",
+  "src_port": 41526,
+  "dst_ip": "172.17.0.2",
+  "dst_port": 80,
+  "signature": "SURICATA TCPv4 invalid checksum",
+  "signature_id": 2200074,
+  "severity": 3,
+  "raw_ref": {
+   "file": "alerts.json",
+   "line": 38
+  }
+ },
+ {
+  "event_id": "evt_000057",
+  "type": "alert",
+  "uid": null,
+  "ts": "2026-12-25T11:33:40.893301+00:00",
+  "src_ip": "172.17.0.2",
+  "src_port": 80,
+  "dst_ip": "172.17.0.1",
+  "dst_port": 41526,
+  "signature": "GPL ATTACK_RESPONSE id check returned root",
+  "signature_id": 2100498,
+  "severity": 2,
+  "raw_ref": {
+   "file": "alerts.json",
+   "line": 39
+  }
+ },
+ {
+  "event_id": "evt_000058",
+  "type": "alert",
+  "uid": null,
+  "ts": "2026-12-25T11:33:40.893301+00:00",
+  "src_ip": "172.17.0.2",
+  "src_port": 80,
+  "dst_ip": "172.17.0.1",
+  "dst_port": 41526,
+  "signature": "SURICATA TCPv4 invalid checksum",
+  "signature_id": 2200074,
+  "severity": 3,
+  "raw_ref": {
+   "file": "alerts.json",
+   "line": 40
+  }
+ },
+ {
+  "event_id": "evt_000059",
+  "type": "alert",
+  "uid": null,
+  "ts": "2026-12-25T11:33:40.893312+00:00",
+  "src_ip": "172.17.0.1",
+  "src_port": 41526,
+  "dst_ip": "172.17.0.2",
+  "dst_port": 80,
+  "signature": "SURICATA TCPv4 invalid checksum",
+  "signature_id": 2200074,
+  "severity": 3,
+  "raw_ref": {
+   "file": "alerts.json",
+   "line": 41
+  }
+ },
+ {
+  "event_id": "evt_000060",
+  "type": "alert",
+  "uid": null,
+  "ts": "2026-12-25T11:33:40.636499+00:00",
+  "src_ip": "192.168.152.131",
+  "src_port": 48206,
+  "dst_ip": "192.168.152.2",
+  "dst_port": 53,
+  "signature": "SURICATA UDPv4 invalid checksum",
+  "signature_id": 2200075,
+  "severity": 3,
+  "raw_ref": {
+   "file": "alerts.json",
+   "line": 42
+  }
+ }
+]
