@@ -125,9 +125,11 @@ One row per log line that describes network activity (Zeek `conn`, `dns`, `http`
 | community_id | text | yes | `1:...` hash of the 5-tuple; the same value in Zeek and Suricata |
 | attributes | jsonb | no | All other fields of the line, dots replaced (`{}` if none) |
 | raw_ref | jsonb | no | `{"file": "conn.log", "line": 3}`; `file` is relative to the run's `output_dir`, `line` is 1-based |
+| is_noise | boolean | no | `true` for an alert whose rule is on the team noise list (section 3, problem 9); `false` for every other event. Set by the normalizer, never by the model |
 
 Indexes: `(case_id, ts)`, `(case_id, orig_h)`, `(case_id, resp_h)`, `(case_id, event_type)`,
-`(case_id, uid)`, `(case_id, community_id)`, and a GIN index on `attributes`.
+`(case_id, uid)`, `(case_id, community_id)`, a partial index on `(case_id, ts) WHERE NOT is_noise`,
+and a GIN index on `attributes`.
 
 What goes in `attributes`, per type (examples from the samples, not a full list):
 
@@ -205,7 +207,7 @@ Lines a normalizer could not turn into an event.
 | 6 | **Missing fields.** Zeek leaves out fields with no value (e.g. `service` absent on the `S0` connection to `10.255.255.1`; `ssl.log` has no `proto`). | Only `ts`, `event_type`, `tool` and `raw_ref` are required. Everything else is nullable or absent in `attributes`. Never fill guessed values. |
 | 7 | **Dotted names.** `id.orig_h` etc. | Renamed as in section 1. Inside `attributes`, `a.b` → `a_b`. |
 | 8 | **Lines that are not traffic.** `packet_filter.log` is Zeek's own capture filter. | Normalizer skips it on purpose (recorded in the run, not quarantined). |
-| 9 | **Checksum alerts.** 41 of the 42 Suricata alerts are `SURICATA TCPv4/UDPv4 invalid checksum` (sid 2200074/2200075), caused by checksum offload on the capture VM, not by an attack. Only one (line 39) is the real test alert. | Stored as events like any alert. Scoring and rules must ignore them (rule-level allow list). **Action for Ahmed Ehab:** set `checksum-validation: none` for PCAP runs, or disable offload before capture. |
+| 9 | **Checksum alerts.** 41 of the 42 Suricata alerts are `SURICATA TCPv4/UDPv4 invalid checksum` (sid 2200074/2200075), caused by checksum offload on the capture VM, not by an attack. Only one (line 39) is the real test alert. | Stored as events like any alert, with `is_noise = true`. The noise list is a short file of Suricata SIDs kept in `backend/nff/rules/` (owner Ahmed Ehab), starting with 2200074 and 2200075. Agent tools hide noise by default and report how many they hid (`noise_hidden`); scoring and rules ignore it. **Action for Ahmed Ehab:** set `checksum-validation: none` for PCAP runs, or disable offload before capture. |
 | 10 | **Zeek `ssl` vs Suricata `tls`.** | One `event_type`: `tls`. |
 
 ### Worked example (from the samples)
@@ -303,17 +305,30 @@ def parse(output_dir: Path, case_id: UUID, run_id: UUID) -> Iterator[Event | Qua
 
 ## 5. How the agent tools use this (for Ali)
 
-Ali's week-1 prototype used fake events with `type`, `src_ip`, `dst_ip`, `dst_port`. With this
-schema:
+Ali's prototype (`experiments/week2_real_samples/events.json`) and tool spec v0
+(`docs/agent-tools.md`) use other names. With this schema:
 
-| Prototype field | Schema field |
+| Prototype / spec v0 field | Schema field |
 |---|---|
-| `event_id` | `event_id` (same format) |
-| `ts` | `ts` (UTC ISO string in API answers) |
+| `event_id` | `event_id` (same format, created once at insert and stored, so citations never change) |
+| `ts` | `ts` (UTC; API answers end in `Z`) |
 | `type` | `event_type` (`conn`, `dns`, `http`, `file`, `tls`, `alert`) |
-| `src_ip` / `dst_ip` | `orig_h` / `resp_h` |
-| `dst_port` | `resp_p` |
-| `query`, `answers`, `method`, `uri`, `status`, `resp_bytes`, `conn_state` | inside `attributes` (`status` → `status_code`) |
+| `ssl` | `tls` |
+| `src_ip` / `src_port` | `orig_h` / `orig_p` (always the side that started the connection) |
+| `dst_ip` / `dst_port` | `resp_h` / `resp_p` |
+| alert `src_ip` / `dst_ip` | `orig_*` / `resp_*` taken from the flow (problem 3); the packet's `src_ip`, `dest_ip` stay in `attributes` |
+| `is_noise` | `is_noise` (column) |
+| `uid`, `fuid`, `proto` | columns of the same name |
+| `query`, `answers`, `rtt`, `TTLs`, `method`, `host`, `uri`, `status_code`, `resp_fuids`, `mime_type`, `seen_bytes`, `missing_bytes`, `sha256`, `server_name`, `signature_id`, `signature`, `rev`, `category`, `severity`, ... | inside `attributes` (all fields of the line are kept, so nothing is dropped) |
+
+Answers to the questions in `docs/agent-tools.md` section 9:
+
+1. **Stable IDs:** yes. The backend creates each `event_id` once when the event is inserted.
+2. **Noise:** a SID list owned by Ahmed Ehab, stored as `is_noise` on the event.
+3. **File direction:** `orig_h` is always the client that opened the connection, also for files.
+4. **Community ID:** yes, `community_id` is a column (problem 5).
+5. **DNS link window:** an `inferred` link up to 60 s after the DNS reply, or the answer's TTL if
+   that is longer; the window is a setting we tune on lab data.
 
 `search_events(host_ip, event_type)` matches `orig_h = host_ip OR resp_h = host_ip`.
 The tool answer should return the common columns plus `attributes`, and never `raw_ref` paths
