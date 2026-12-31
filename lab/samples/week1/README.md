@@ -24,6 +24,7 @@ The PCAP is not in Git. It is shared in the team Google Drive folder.
 | | |
 |---|---|
 | File | `week1_lab.pcap` |
+| Drive | https://drive.google.com/file/d/1Yv7sx4tHb5qb3aLGIo_7uu51p4pRGICk/view |
 | SHA-256 | `915632990400f1677ab13b7abe961979bc81e13079a4aaa314d37e6561003ccf` |
 | Packets | 71 |
 | Duration | 4.67 seconds |
